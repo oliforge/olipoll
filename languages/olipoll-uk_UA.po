@@ -1,0 +1,192 @@
+# Ukrainian translations for OliPoll.
+# Copyright (C) 2026 OliPoll
+# This file is distributed under the same license as the OliPoll package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: OliPoll 0.2.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-30 12:00:00+00:00\n"
+"PO-Revision-Date: 2026-04-30 12:00:00+00:00\n"
+"Last-Translator: \n"
+"Language-Team: Ukrainian\n"
+"Language: uk_UA\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: includes/class-olipoll-shortcode.php:39
+#: includes/class-olipoll-util.php:28
+#: includes/class-olipoll-cpt.php:28
+msgid "Vote"
+msgstr "Голосувати"
+
+#: includes/class-olipoll-shortcode.php:40
+#: includes/class-olipoll-util.php:31
+msgid "Thanks! Your vote has been counted."
+msgstr "Дякуємо! Ваш голос було враховано."
+
+#: includes/class-olipoll-shortcode.php:41
+msgid "Voting is closed."
+msgstr "Голосування закрито."
+
+#: includes/class-olipoll-shortcode.php:42
+msgid "Please choose an answer."
+msgstr "Будь ласка, виберіть відповідь."
+
+#: includes/class-olipoll-shortcode.php:43
+msgid "Could not save your vote. Please try again."
+msgstr "Не вдалося зберегти ваш голос. Будь ласка, спробуйте ще раз."
+
+#: includes/class-olipoll-admin.php:17
+msgid "Vote Builder"
+msgstr "Конструктор голосувань"
+
+#: includes/class-olipoll-admin.php:83
+msgid "Add answer"
+msgstr "Додати відповідь"
+
+#: includes/class-olipoll-admin.php:84
+msgid "Remove"
+msgstr "Видалити"
+
+#: includes/class-olipoll-admin.php:85
+msgid "Set default labels"
+msgstr "Встановити стандартні мітки"
+
+#: includes/class-olipoll-admin.php:86
+msgid "Are you sure you want to reset labels to defaults?"
+msgstr "Ви впевнені, що хочете скинути мітки на стандартні значення?"
+
+#: includes/class-olipoll-admin.php:87
+msgid "Live preview"
+msgstr "Попередній перегляд"
+
+#: includes/class-olipoll-admin.php:88
+msgid "Your question"
+msgstr "Ваше питання"
+
+#: includes/class-olipoll-admin.php:89
+msgid "Content"
+msgstr "Вміст"
+
+#: includes/class-olipoll-admin.php:90
+msgid "Answers"
+msgstr "Відповіді"
+
+#: includes/class-olipoll-admin.php:91
+msgid "Labels"
+msgstr "Мітки"
+
+#: includes/class-olipoll-admin.php:92
+msgid "Container"
+msgstr "Контейнер"
+
+#: includes/class-olipoll-admin.php:93
+msgid "Question & description"
+msgstr "Питання та опис"
+
+#: includes/class-olipoll-admin.php:94
+msgid "Answers style"
+msgstr "Стиль відповідей"
+
+#: includes/class-olipoll-admin.php:95
+msgid "Button & results"
+msgstr "Кнопка та результати"
+
+#: includes/class-olipoll-util.php:29
+msgid "Total votes: %d"
+msgstr "Усього голосів: %d"
+
+#: includes/class-olipoll-util.php:30
+msgid "Voting ends: %s"
+msgstr "Голосування завершується: %s"
+
+#: includes/class-olipoll-util.php:32
+msgid "You have already voted."
+msgstr "Ви вже голосували."
+
+#: includes/class-olipoll-util.php:33
+msgid "Voting has ended. Final results:"
+msgstr "Голосування завершено. Кінцеві результати:"
+
+#: includes/class-olipoll-cpt.php:27
+#: includes/class-olipoll-cpt.php:37
+#: includes/class-olipoll-cpt.php:38
+#: includes/class-olipoll-cpt.php:88
+msgid "Votes"
+msgstr "Голосування"
+
+#: includes/class-olipoll-cpt.php:29
+msgid "Add Vote"
+msgstr "Додати голосування"
+
+#: includes/class-olipoll-cpt.php:30
+msgid "Add New Vote"
+msgstr "Додати нове голосування"
+
+#: includes/class-olipoll-cpt.php:31
+msgid "Edit Vote"
+msgstr "Редагувати голосування"
+
+#: includes/class-olipoll-cpt.php:32
+msgid "New Vote"
+msgstr "Нове голосування"
+
+#: includes/class-olipoll-cpt.php:33
+msgid "View Vote"
+msgstr "Переглянути голосування"
+
+#: includes/class-olipoll-cpt.php:34
+msgid "Search Votes"
+msgstr "Пошук голосувань"
+
+#: includes/class-olipoll-cpt.php:35
+msgid "No votes found"
+msgstr "Голосування не знайдено"
+
+#: includes/class-olipoll-cpt.php:36
+msgid "No votes found in Trash"
+msgstr "Голосування не знайдено у кошику"
+
+#: includes/class-olipoll-cpt.php:86
+msgid "Question"
+msgstr "Питання"
+
+#: includes/class-olipoll-cpt.php:87
+msgid "Polls"
+msgstr "Опитування"
+
+#: includes/class-olipoll-cpt.php:89
+msgid "Shortcode"
+msgstr "Шорткод"
+
+#: includes/class-olipoll-cpt.php:90
+msgid "Start date"
+msgstr "Дата початку"
+
+#: includes/class-olipoll-cpt.php:91
+msgid "End date"
+msgstr "Дата завершення"
+
+#: includes/class-olipoll-widget.php:12
+msgid "OliPoll"
+msgstr "OliPoll"
+
+#: includes/class-olipoll-widget.php:13
+msgid "Display a poll using a shortcode."
+msgstr "Показати опитування за допомогою шорткода."
+
+#: includes/class-olipoll-widget.php:58
+msgid "Title:"
+msgstr "Назва:"
+
+#: includes/class-olipoll-widget.php:62
+msgid "Select Poll:"
+msgstr "Виберіть опитування:"
+
+#: includes/class-olipoll-widget.php:64
+msgid "— Select —"
+msgstr "— Виберіть —"
+

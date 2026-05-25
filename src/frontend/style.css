@@ -1,0 +1,61 @@
+.olipoll {
+  max-width: 720px;
+}
+.olipoll__question {
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+.olipoll__description,
+.olipoll__meta,
+.olipoll__status,
+.olipoll__results-total {
+  margin-bottom: 12px;
+}
+.olipoll__answers {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.olipoll__answer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+.olipoll__submit-wrap {
+  margin-top: 20px;
+}
+.olipoll__submit {
+  border: 0;
+  cursor: pointer;
+  line-height: 1.2;
+}
+.olipoll__notice {
+  margin-top: 12px;
+}
+.olipoll__result-item + .olipoll__result-item {
+  margin-top: 14px;
+}
+.olipoll__result-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.olipoll__progress-bg {
+  width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.olipoll__progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+.olipoll__answer input[type="radio"]:focus {
+  outline: none;
+}
+.olipoll__results.is-hidden {
+  display: none;
+}
