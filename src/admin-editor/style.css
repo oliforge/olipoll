@@ -1,21 +1,46 @@
-#olipoll-admin-root .components-panel {
-  border: 1px solid #dcdcde;
-  border-radius: 8px;
-  margin-bottom: 16px;
-  overflow: hidden;
+#olipoll-admin-root .alvl-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding-bottom: 1px;
+  overflow-x: auto;
+  border-bottom: 1px solid #dcdcde;
 }
 
-#olipoll-admin-root .components-panel__body-title {
-  background: #f0f0f1;
-  margin: 0;
-}
-
-#olipoll-admin-root .components-panel__body-toggle.components-button {
-  padding: 12px 16px;
-  width: 100%;
-  text-align: left;
-  font-size: 14px;
+#olipoll-admin-root .alvl-tab-button.components-button {
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 4px 4px 0 0;
+  box-shadow: none;
+  color: #50575e;
   font-weight: 600;
+}
+
+#olipoll-admin-root .alvl-tab-button.components-button:hover,
+#olipoll-admin-root .alvl-tab-button.components-button:focus {
+  color: #1d2327;
+  background: #f6f7f7;
+  box-shadow: none;
+}
+
+#olipoll-admin-root .alvl-tab-button.components-button.is-active {
+  color: #2271b1;
+  border-bottom-color: #2271b1;
+  background: #f0f6fc;
+}
+
+#olipoll-admin-root .alvl-tab-section {
+  display: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#olipoll-admin-root .alvl-tab-section.is-active {
+  display: block;
 }
 
 #olipoll-admin-root .alvl-grid {
@@ -43,19 +68,34 @@
   flex-wrap: wrap;
 }
 
-#olipoll-admin-root .alvl-preview {
-  margin-top: 20px;
-  border-top: 1px solid #e5e7eb;
-  padding-top: 20px;
+#olipoll-preview-root .alvl-preview {
+  margin: 0;
 }
 
-#olipoll-admin-root .alvl-muted {
+#olipoll-preview-root .alvl-preview > h3 {
+  display: none;
+}
+
+#olipoll-admin-root .alvl-muted,
+#olipoll-preview-root .alvl-muted {
   color: #6b7280;
   margin-top: 4px;
 }
 
+.olipoll-shortcode-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0 16px;
+}
+
+.olipoll-shortcode-box code {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
 .olipoll-admin-tools {
-  margin-top: 24px;
+  margin-top: 16px;
   padding: 16px;
   border: 1px solid #dcdcde;
   background: #fff;
@@ -63,4 +103,18 @@
 
 .olipoll-admin-tools h3 {
   margin-top: 0;
+}
+
+@media (max-width: 1100px) {
+  #olipoll-admin-root .alvl-grid.alvl-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 782px) {
+  #olipoll-admin-root .alvl-grid,
+  #olipoll-admin-root .alvl-grid.alvl-grid-3,
+  #olipoll-admin-root .alvl-answer-row {
+    grid-template-columns: 1fr;
+  }
 }

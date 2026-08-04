@@ -86,6 +86,9 @@ Public shortcode, block, widget and REST rendering is restricted to published po
 The vote REST endpoint includes transient-based rate limiting. Default: 10 vote attempts per poll per minute per IP/user-agent fingerprint. You can customize it with `olipoll_vote_rate_limit` and `olipoll_vote_rate_window` filters.
 
 ## Changelog
+### 0.8.15
+- Fixed Voter Builder tabs: the compiled admin stylesheet is now loaded from the correct build filename, so only the active tab panel is displayed.
+
 
 ### 0.8.4
 - Added documented PHPCS exceptions for justified custom table schema and direct database operations used by the plugin.

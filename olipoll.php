@@ -3,7 +3,7 @@
  * Plugin Name: OliPoll
  * Plugin URI:  https://github.com/oliforge/olipoll
  * Description: Lightweight polls plugin with Vote CPT, shortcode rendering, REST API voting, DB-backed results, hardened result visibility, CSV export, reset/recount tools, vote start/end dates, React admin editor, and Gutenberg dynamic block built with @wordpress/scripts, Elementor widget.
- * Version:           0.8.13
+ * Version:           0.8.15
  * Author:Oleksandr Lilik
  * Text Domain: olipoll
  * Domain Path: /languages
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-const OLIPOLL_VERSION = '0.8.13';
+const OLIPOLL_VERSION = '0.8.15';
 const OLIPOLL_FILE = __FILE__;
 define( 'OLIPOLL_PATH', plugin_dir_path( __FILE__ ) );
 define( 'OLIPOLL_URL', plugin_dir_url( __FILE__ ) );

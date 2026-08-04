@@ -13,7 +13,7 @@ class OliPoll_Shortcode {
     public static function register_assets() {
         wp_register_style(
             'olipoll-frontend',
-            OliPoll_Util::get_build_url( 'frontend.css' ),
+            OliPoll_Util::get_build_url( 'style-frontend.css' ),
             array(),
             OLIPOLL_VERSION
         );

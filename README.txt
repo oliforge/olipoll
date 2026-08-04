@@ -4,7 +4,7 @@ Tags: polls, voting, shortcode, gutenberg, rest-api
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 0.8.13
+Stable tag: 0.8.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,10 @@ Limitations:
 * For high-stakes polls, consider logged-in voting, CAPTCHA/Turnstile, or stricter server-side throttling.
 
 == Changelog ==
+
+= 0.8.14 =
+* Moved every Voter Builder control directly into its matching tab panel.
+* Removed the remaining accordion panel wrappers and duplicate section headings from the tab content.
 
 = 0.8.3 =
 * Updated custom table SQL queries to use WordPress identifier placeholders (`%i`) for Plugin Check compatibility.

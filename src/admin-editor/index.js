@@ -7,7 +7,7 @@ import './style.css';
   var components = wp.components;
   var TextControl = components.TextControl;
   var TextareaControl = components.TextareaControl;
-  var PanelBody = components.PanelBody;
+  var createPortal = wp.element.createPortal;
   var Button = components.Button;
   var ToggleControl = components.ToggleControl;
   var __experimentalNumberControl = components.__experimentalNumberControl || TextControl;
@@ -37,6 +37,7 @@ import './style.css';
     var initialLabels = Object.assign({}, defaults.labels || {}, initial.labels || {});
     var initialData = Object.assign({}, defaults, initial, { styles: initialStyles, labels: initialLabels });
     var _a = useState(initialData), data = _a[0], setData = _a[1];
+    var _tab = useState('content'), activeTab = _tab[0], setActiveTab = _tab[1];
 
     useEffect(function () {
       setFieldSync(data);
@@ -110,7 +111,27 @@ import './style.css';
     }
 
     return el(Fragment, null,
-      el(PanelBody, { title: i18n.content, initialOpen: true },
+      el('div', { className: 'alvl-builder' },
+        el('div', { className: 'alvl-tabs', role: 'tablist', 'aria-label': 'Voter Builder sections' },
+          [
+            { name: 'content', title: i18n.content },
+            { name: 'answers', title: i18n.answers },
+            { name: 'labels', title: i18n.labels },
+            { name: 'container', title: i18n.container },
+            { name: 'question', title: i18n.qAndD },
+            { name: 'answer-style', title: i18n.answersStyle },
+            { name: 'button-results', title: i18n.buttonAndRes }
+          ].map(function (tab) {
+            return el(Button, {
+              key: tab.name,
+              className: 'alvl-tab-button' + (activeTab === tab.name ? ' is-active' : ''),
+              onClick: function () { setActiveTab(tab.name); },
+              'aria-selected': activeTab === tab.name,
+              role: 'tab'
+            }, tab.title);
+          })
+        ),
+      el('div', { className: 'alvl-tab-section' + (activeTab === 'content' ? ' is-active' : ''), role: 'tabpanel', 'aria-label': i18n.content },
         el(TextControl, {
           label: 'Question',
           value: data.question || '',
@@ -151,7 +172,7 @@ import './style.css';
           help: 'After this date, voting is closed and final results are shown.'
         })
       ),
-      el(PanelBody, { title: i18n.answers, initialOpen: true },
+      el('div', { className: 'alvl-tab-section' + (activeTab === 'answers' ? ' is-active' : ''), role: 'tabpanel', 'aria-label': i18n.answers },
         (data.answers || []).map(function (answer, index) {
           return el('div', { className: 'alvl-answer-row', key: answer.id || index },
             el(TextControl, {
@@ -175,7 +196,7 @@ import './style.css';
           el(Button, { variant: 'secondary', onClick: addAnswer }, i18n.addAnswer)
         )
       ),
-      el(PanelBody, { title: i18n.labels, initialOpen: false },
+      el('div', { className: 'alvl-tab-section' + (activeTab === 'labels' ? ' is-active' : ''), role: 'tabpanel', 'aria-label': i18n.labels },
         el(TextControl, {
           label: 'Vote button text',
           value: data.labels.voteButton,
@@ -230,7 +251,7 @@ import './style.css';
           }, i18n.setDefaults)
         )
       ),
-      el(PanelBody, { title: i18n.container, initialOpen: false },
+      el('div', { className: 'alvl-tab-section' + (activeTab === 'container' ? ' is-active' : ''), role: 'tabpanel', 'aria-label': i18n.container },
         el('div', { className: 'alvl-grid alvl-grid-3' },
           el(TextControl, { label: 'Background', type: 'color', value: data.styles.containerBg, onChange: function (v) { return update('styles.containerBg', v); } }),
           el(TextControl, { label: 'Text color', type: 'color', value: data.styles.containerTextColor, onChange: function (v) { return update('styles.containerTextColor', v); } }),
@@ -242,7 +263,7 @@ import './style.css';
           el(TextControl, { label: 'Shadow', value: data.styles.containerShadow, onChange: function (v) { return update('styles.containerShadow', v); } })
         )
       ),
-      el(PanelBody, { title: i18n.qAndD, initialOpen: false },
+      el('div', { className: 'alvl-tab-section' + (activeTab === 'question' ? ' is-active' : ''), role: 'tabpanel', 'aria-label': i18n.qAndD },
         el('div', { className: 'alvl-grid alvl-grid-3' },
           el(TextControl, { label: 'Question font family', value: data.styles.questionFontFamily, onChange: function (v) { return update('styles.questionFontFamily', v); } }),
           el(__experimentalNumberControl, { label: 'Question font size', value: data.styles.questionFontSize, onChange: function (v) { return update('styles.questionFontSize', number(v, 24)); } }),
@@ -252,7 +273,7 @@ import './style.css';
           el(TextControl, { label: 'Description color', type: 'color', value: data.styles.descriptionColor, onChange: function (v) { return update('styles.descriptionColor', v); } })
         )
       ),
-      el(PanelBody, { title: i18n.answersStyle, initialOpen: false },
+      el('div', { className: 'alvl-tab-section' + (activeTab === 'answer-style' ? ' is-active' : ''), role: 'tabpanel', 'aria-label': i18n.answersStyle },
         el('div', { className: 'alvl-grid alvl-grid-3' },
           el(TextControl, { label: 'Answer font family', value: data.styles.answerFontFamily, onChange: function (v) { return update('styles.answerFontFamily', v); } }),
           el(__experimentalNumberControl, { label: 'Answer font size', value: data.styles.answerFontSize, onChange: function (v) { return update('styles.answerFontSize', number(v, 16)); } }),
@@ -263,7 +284,7 @@ import './style.css';
           el(__experimentalNumberControl, { label: 'Answer radius', value: data.styles.answerBorderRadius, onChange: function (v) { return update('styles.answerBorderRadius', number(v, 10)); } })
         )
       ),
-      el(PanelBody, { title: i18n.buttonAndRes, initialOpen: false },
+      el('div', { className: 'alvl-tab-section' + (activeTab === 'button-results' ? ' is-active' : ''), role: 'tabpanel', 'aria-label': i18n.buttonAndRes },
         el('div', { className: 'alvl-grid alvl-grid-3' },
           el(TextControl, { label: 'Button background', type: 'color', value: data.styles.buttonBg, onChange: function (v) { return update('styles.buttonBg', v); } }),
           el(TextControl, { label: 'Button text color', type: 'color', value: data.styles.buttonTextColor, onChange: function (v) { return update('styles.buttonTextColor', v); } }),
@@ -289,7 +310,8 @@ import './style.css';
           el(TextControl, { label: 'Status color', type: 'color', value: data.styles.statusColor, onChange: function (v) { return update('styles.statusColor', v); } })
         )
       ),
-      el('div', { className: 'alvl-preview' },
+      ),
+      createPortal(el('div', { className: 'alvl-preview' },
         el('h3', null, i18n.livePreview),
         el('div', { style: preview },
           el('div', { style: { fontSize: data.styles.questionFontSize + 'px', color: data.styles.questionColor, fontWeight: data.styles.questionFontWeight, fontFamily: data.styles.questionFontFamily, marginBottom: '10px' } }, data.question || i18n.yourQuestion),
@@ -363,7 +385,7 @@ import './style.css';
             )
           )
         )
-      )
+      ), document.getElementById('olipoll-preview-root'))
     );
   }
 

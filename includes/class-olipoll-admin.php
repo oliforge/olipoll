@@ -80,6 +80,10 @@ class OliPoll_Admin {
         }
         ?>
         <div class="wrap">
+            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                <img src="<?php echo esc_url( OLIPOLL_URL . 'src/OliForge_logo.png' ); ?>" alt="<?php esc_attr_e( 'OliPoll', 'olipoll' ); ?>" width="64" height="64" style="vertical-align:middle;margin-right:8px;" />
+                <h1 style="color:black; font-weight: bolder"><?php esc_html_e( 'OliForge Plugins', 'olipoll' ); ?></h1>
+            </div>
             <h1><?php esc_html_e( 'OliPoll Settings', 'olipoll' ); ?></h1>
             <form method="post" action="options.php">
                 <?php
@@ -95,19 +99,44 @@ class OliPoll_Admin {
     public static function register_meta_box() {
         add_meta_box(
             'olipoll_builder',
-            __( 'Vote Builder', 'olipoll' ),
-            array( __CLASS__, 'render_meta_box' ),
+            __( 'Voter Builder', 'olipoll' ),
+            array( __CLASS__, 'render_builder_meta_box' ),
             OliPoll_CPT::POST_TYPE,
             'normal',
             'high'
         );
+
+        add_meta_box(
+            'olipoll_live_preview',
+            __( 'Live Preview', 'olipoll' ),
+            array( __CLASS__, 'render_preview_meta_box' ),
+            OliPoll_CPT::POST_TYPE,
+            'normal',
+            'default'
+        );
+
+        add_meta_box(
+            'olipoll_shortcode',
+            __( 'Shortcode', 'olipoll' ),
+            array( __CLASS__, 'render_shortcode_meta_box' ),
+            OliPoll_CPT::POST_TYPE,
+            'normal',
+            'low'
+        );
     }
 
-    public static function render_meta_box( $post ) {
+    public static function render_builder_meta_box( $post ) {
         wp_nonce_field( 'olipoll_save_meta', 'olipoll_nonce' );
         $data = OliPoll_Util::get_poll_data( $post->ID );
         echo '<div id="olipoll-admin-root"></div>';
         echo '<textarea name="olipoll_data" id="olipoll-data-field" style="display:none;">' . esc_textarea( wp_json_encode( $data ) ) . '</textarea>';
+    }
+
+    public static function render_preview_meta_box() {
+        echo '<div id="olipoll-preview-root"></div>';
+    }
+
+    public static function render_shortcode_meta_box( $post ) {
         self::render_tools( $post );
     }
 
@@ -122,8 +151,7 @@ class OliPoll_Admin {
 
         if ( ! empty( $data['shortcode_id'] ) ) {
             $shortcode = '[olipoll id="' . esc_attr( $data['shortcode_id'] ) . '"]';
-            echo '<div class="olipoll-admin-tools">';
-            echo '<h3>' . esc_html__( 'Shortcode', 'olipoll' ) . '</h3>';
+            echo '<div class="olipoll-shortcode-box">';
             printf(
                 '<code>%s</code> <button type="button" class="button button-small olipoll-copy-btn" title="%s" data-olipoll-copy-shortcode="%s" style="border:none;background:none;box-shadow:none;padding:0 4px;position:relative;top:-5px;"><img src="%s" alt="%s" width="16" height="16" style="vertical-align:middle;pointer-events:none;" /></button>',
                 esc_html( $shortcode ),
@@ -263,7 +291,7 @@ class OliPoll_Admin {
 
         wp_enqueue_style(
             'olipoll-admin',
-            OliPoll_Util::get_build_url( 'admin-editor.css' ),
+            OliPoll_Util::get_build_url( 'style-admin-editor.css' ),
             array(),
             OLIPOLL_VERSION
         );
